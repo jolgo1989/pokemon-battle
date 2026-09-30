@@ -1,0 +1,15 @@
+{% extends "base.html" %} {% block title %}Resultados · Pokémon Battle{%
+endblock %} {% block content %}
+<a href="{{ url_for('pokemon.index') }}">← Nueva búsqueda</a>
+
+<div class="results-grid">
+  {% set pokemon = pokemon1 %} {% include "_pokemon_card.html" with context %}
+  {% set pokemon = pokemon2 %} {% include "_pokemon_card.html" with context %}
+</div>
+
+<form action="{{ url_for('battle.battle') }}" method="get" class="battle-form">
+  <input type="hidden" name="pokemon1" value="{{ pokemon1.name }}" />
+  <input type="hidden" name="pokemon2" value="{{ pokemon2.name }}" />
+  <button type="submit">Iniciar batalla</button>
+</form>
+{% endblock %}

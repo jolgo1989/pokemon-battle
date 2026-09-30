@@ -1,0 +1,7 @@
+{% extends "base.html" %} {% block title %}Ups · Pokémon Battle{% endblock %} {%
+block content %}
+<div class="error-box">
+  <p>{{ message }}</p>
+  <a href="{{ url_for('pokemon.index') }}" class="button">Volver al inicio</a>
+</div>
+{% endblock %}

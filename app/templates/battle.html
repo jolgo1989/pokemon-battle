@@ -1,0 +1,32 @@
+{% extends "base.html" %} {% block title %}Batalla: {{ pokemon1.name |
+capitalize }} vs {{ pokemon2.name | capitalize }}{% endblock %} {% block content
+%}
+<a href="{{ url_for('pokemon.index') }}">← Nueva búsqueda</a>
+
+<h1>{{ pokemon1.name | capitalize }} VS {{ pokemon2.name | capitalize }}</h1>
+
+<div class="results-grid">
+  <article
+    class="pokemon-card {{ 'pokemon-card--winner' if result.winner and result.winner.name == pokemon1.name }}"
+  >
+    <h2>{{ pokemon1.name | capitalize }}</h2>
+    <p><strong>Ataque:</strong> {{ pokemon1.attack }}</p>
+  </article>
+
+  <article
+    class="pokemon-card {{ 'pokemon-card--winner' if result.winner and result.winner.name == pokemon2.name }}"
+  >
+    <h2>{{ pokemon2.name | capitalize }}</h2>
+    <p><strong>Ataque:</strong> {{ pokemon2.attack }}</p>
+  </article>
+</div>
+
+<div class="battle-result">
+  {% if result.is_tie %}
+  <h3>Empate</h3>
+  {% else %}
+  <h3>Ganador: {{ result.winner.name | capitalize }}</h3>
+  {% endif %}
+  <p>{{ result.message }}</p>
+</div>
+{% endblock %}

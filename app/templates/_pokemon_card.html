@@ -1,0 +1,26 @@
+<article class="pokemon-card">
+  <h2>{{ pokemon.name | capitalize }}</h2>
+
+  {% if pokemon.image %}
+  <img
+    src="{{ pokemon.image }}"
+    alt="{{ pokemon.name }}"
+    class="pokemon-card__image"
+  />
+  {% endif %}
+
+  <p>
+    <strong>Tipo{{ 's' if pokemon.types|length > 1 else '' }}:</strong>
+    {% for type_name in pokemon.types %} {{ type_names.get(type_name, type_name)
+    }}{{ ', ' if not loop.last else '' }} {% endfor %}
+  </p>
+
+  <p><strong>Ataque:</strong> {{ pokemon.attack }}</p>
+
+  <a
+    href="{{ url_for('pokemon.evolutions', name=pokemon.name) }}"
+    class="button"
+  >
+    Ver evoluciones
+  </a>
+</article>

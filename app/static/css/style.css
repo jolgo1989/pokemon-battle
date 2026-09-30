@@ -26,3 +26,92 @@ body {
   margin: 0 auto;
   padding: 1.5rem;
 }
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-top: 1.5rem;
+}
+
+.search-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+input[type="text"] {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+button,
+.button {
+  background-color: #2a75bb;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover,
+.button:hover {
+  background-color: #1f5a91;
+}
+
+.results-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.pokemon-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  flex: 1 1 250px;
+  text-align: center;
+}
+
+.pokemon-card__image {
+  max-width: 150px;
+  height: auto;
+}
+
+.battle-form {
+  margin-top: 1.5rem;
+}
+
+.evolution-chain {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.error-box {
+  background: white;
+  border-left: 4px solid #d64545;
+  padding: 1.5rem;
+  border-radius: 4px;
+  margin-top: 1.5rem;
+}
+
+.pokemon-card--winner {
+  border: 2px solid #2a9d4a;
+}
+
+.battle-result {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  text-align: center;
+}

@@ -1,0 +1,4 @@
+{% extends "base.html" %} {% block title %}{{ pokemon.name | capitalize }} ·
+Pokémon Battle{% endblock %} {% block content %}
+<a href="{{ url_for('pokemon.index') }}">← Nueva búsqueda</a>
+{% include "_pokemon_card.html" with context %} {% endblock %}
