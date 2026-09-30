@@ -17,5 +17,8 @@
     </header>
 
     <main class="container">{% block content %} {% endblock %}</main>
+
+    <!--Llamada a JS para desabilitar el boton de busqueda  -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
   </body>
 </html>
