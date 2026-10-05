@@ -2,8 +2,9 @@ import os
 
 from dotenv import load_dotenv
 
-# Lee el archivo .env y carga sus valores como variables de entorno
-load_dotenv()
+# override=True: los valores de .env siempre prevalecen sobre
+# cualquier variable de entorno ya existente en la sesión.
+load_dotenv(override=True)
 
 
 class Config:
